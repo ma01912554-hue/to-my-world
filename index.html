@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل سنة وانت طيب 🌹</title>
+<style>
+:root{--bg1:#2a0a1c;--bg2:#5a1236;--rose:#ff5d8f;--gold:#ffd9a0;--ink:#fff4f0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&display=swap">
+</head>
+<body>
+
+<!-- ===== الغلاف ===== -->
+<style>
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#7a1c4a,#2a0a1c 70%);transition:opacity .9s,visibility .9s}
+#cover.gone{opacity:0;visibility:hidden}
+#cover .big{font-size:84px;animation:beat 1.6s infinite}
+#cover h1{font-family:"Reem Kufi",serif;font-size:clamp(28px,8vw,44px);color:var(--gold)}
+#cover p{opacity:.85;font-size:17px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:18px;padding:14px 34px;border-radius:999px;color:#3a0a22;background:linear-gradient(135deg,var(--gold),#ff9ec0);box-shadow:0 8px 30px #ff5d8f66;transition:transform .2s}
+.btn:active{transform:scale(.95)}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+</style>
+<div id="cover">
+  <div class="big">🎁</div>
+  <h1>في هدية مخصوص ليك</h1>
+  <p>من <span class="her">خطيبتك</span> بكل حب</p>
+  <button class="btn" id="openBtn">افتح الهدية 💌</button>
+</div>
+
+<!-- ===== البتلات ===== -->
+<style>
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-40px;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+</style>
+<div id="petals" aria-hidden="true"></div>
+
+<!-- ===== الهيرو ===== -->
+<style>
+section{position:relative;z-index:10;padding:64px 20px;max-width:760px;margin:0 auto;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.hero .roses{font-size:56px;letter-spacing:6px}
+.hero h2{font-family:"Reem Kufi",serif;font-size:clamp(34px,10vw,64px);line-height:1.2;color:var(--gold);text-shadow:0 4px 30px #ff5d8f88}
+.hero .name{font-size:clamp(26px,8vw,44px);font-weight:800}
+.hero .sub{opacity:.85;font-size:18px}
+.scroll{margin-top:24px;font-size:28px;animation:beat 1.8s infinite}
+</style>
+<section class="hero">
+  <div class="roses">🌹🌷🌹</div>
+  <h2>كل سنة وانت طيب</h2>
+  <div class="name" id="hisName">يا حبيبي</div>
+  <div class="sub">النهارده يومك، والدنيا كلها أحلى عشانك ✨</div>
+  <div class="scroll">⌄</div>
+</section>
+
+<!-- ===== الرسالة ===== -->
+<style>
+.card{background:#ffffff12;border:1px solid #ffffff25;border-radius:24px;padding:28px 22px;backdrop-filter:blur(8px);box-shadow:0 10px 40px #0005}
+h3{font-family:"Reem Kufi",serif;font-size:30px;color:var(--gold);margin-bottom:16px}
+.msg{font-size:19px;line-height:2;white-space:pre-line}
+.sig{margin-top:18px;color:var(--gold);font-weight:800;font-size:20px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+</style>
+<section class="reveal">
+  <div class="card">
+    <h3>رسالة من قلبي 💌</h3>
+    <p class="msg" id="msgText">النهارده مش يوم ميلادك بس، ده يوم أشكر فيه ربنا إنك في حياتي.
+وجودك بيخلي كل حاجة أبسط وأجمل، وضحكتك هي أحلى حاجة بتحصل في يومي.
+ربنا يخليك ليا، ويحقق لك كل اللي نفسك فيه، ونفضل سوا في كل سنة أحلى من اللي قبلها.</p>
+    <div class="sig">بحبك ❤️ <span class="her">خطيبتك</span></div>
+  </div>
+</section>
+
+<!-- ===== الصور المميزة ===== -->
+<style>
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 78%;max-width:320px;min-width:0;scroll-snap-align:center;aspect-ratio:3/4;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(145deg,#ff5d8f55,#ffd9a055);border:2px solid #ffffff40;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-size:15px}
+.shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.shot .ph{font-size:46px}
+.cap{position:absolute;bottom:0;inset-inline:0;padding:26px 12px 12px;background:linear-gradient(transparent,#000a);font-weight:600}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.nav button{border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;font-size:20px;background:#ffffff22;color:var(--ink)}
+</style>
+<section class="reveal">
+  <h3>ذكرياتنا 📸</h3>
+  <div class="gallery" id="gallery"></div>
+  <div class="nav"><button id="nxt" aria-label="التالي">›</button><button id="prv" aria-label="السابق">‹</button></div>
+</section>
+
+<!-- ===== الألبوم ===== -->
+<style>
+.album{columns:2;column-gap:10px}
+.album img{width:100%;display:block;margin-bottom:10px;border-radius:14px;cursor:pointer;break-inside:avoid;border:1px solid #ffffff30;opacity:0;transition:opacity .6s}
+.album img.ok{opacity:1}
+#lb{position:fixed;inset:0;z-index:100;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+</style>
+<section class="reveal" id="albumSec" hidden>
+  <h3>ألبوم صورنا 🖼️</h3>
+  <div class="album" id="album"></div>
+</section>
+<div id="lb"><img id="lbImg" alt=""></div>
+
+<!-- ===== أسباب ===== -->
+<style>
+.reasons{display:grid;gap:12px;text-align:start}
+.reason{display:flex;gap:12px;align-items:center;background:#ffffff14;border-radius:16px;padding:14px 16px;font-size:18px;opacity:0;transform:translateX(-24px);transition:.7s}
+.reveal.in .reason{opacity:1;transform:none}
+.reveal.in .reason:nth-child(2){transition-delay:.15s}.reveal.in .reason:nth-child(3){transition-delay:.3s}
+.reveal.in .reason:nth-child(4){transition-delay:.45s}.reveal.in .reason:nth-child(5){transition-delay:.6s}
+</style>
+<section class="reveal">
+  <h3>ليه بحبك 🌹</h3>
+  <div class="reasons">
+    <div class="reason">💖 عشان قلبك طيب وحنين</div>
+    <div class="reason">😂 عشان بتضحكني في أصعب الأيام</div>
+    <div class="reason">🤝 عشان جنبي في كل وقت</div>
+    <div class="reason">✨ عشان انت انت، ومفيش زيك</div>
+    <div class="reason">🏡 عشان معاك أي مكان بيبقى بيتي</div>
+  </div>
+</section>
+
+<!-- ===== التورتة ===== -->
+<style>
+.cake{font-size:88px;line-height:1;margin:6px 0 10px;user-select:none}
+.candles{font-size:40px;min-height:52px;cursor:pointer;display:inline-block}
+.flame{display:inline-block;animation:flick .6s infinite alternate}
+@keyframes flick{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.15) rotate(4deg)}}
+.wish{margin-top:14px;font-size:20px;min-height:34px;color:var(--gold);font-weight:800}
+</style>
+<section class="reveal">
+  <h3>اطفي الشمعة واتمنى أمنية 🎂</h3>
+  <div class="candles" id="candles" role="button" tabindex="0" aria-label="اطفي الشموع"><span class="flame">🕯️</span><span class="flame">🕯️</span><span class="flame">🕯️</span></div>
+  <div class="cake">🎂</div>
+  <div class="wish" id="wish">دوس على الشموع</div>
+</section>
+
+<!-- ===== الختام ===== -->
+<style>
+footer{position:relative;z-index:10;text-align:center;padding:40px 20px 70px;font-size:20px;color:var(--gold)}
+</style>
+<footer>كل سنة وانت أحلى حاجة في حياتي 🌹<br><span style="font-size:34px">❤️</span>
+<div id="maker" style="margin-top:22px;font-size:14px;opacity:.7"></div></footer>
+
+<script>
+/* ===== عدّل هنا ===== */
+const CONFIG={
+  his:"عمر",                 // اسمه
+  her:"هبه",                 // اسمها
+  maker:"محمد",              // اسمك انت (بيظهر في آخر الصفحة)
+  photos:[                   // الصور المميزة اللي ليها عناوين
+    {src:"1.jpeg",cap:"أول يوم"},
+    {src:"2.jpeg",cap:"أحلى خروجة"},
+    {src:"3.jpeg",cap:"يوم خطوبتنا"}
+  ],
+  albumCount:0,             // عدد صور الألبوم ( a1.jpg , a2.jpg , a3.jpg ...)
+  albumPrefix:"a",
+  albumExt:"jpg"
+};
+/* ====================== */
+document.getElementById("hisName").textContent=CONFIG.his;
+document.querySelectorAll(".her").forEach(e=>e.textContent=CONFIG.her);
+document.getElementById("maker").textContent="تصميم وبرمجة: "+CONFIG.maker+" 💻";
+
+// gallery
+const g=document.getElementById("gallery");
+const PH='<div class="ph">📷</div><div>مكان صورة</div>';
+CONFIG.photos.forEach(p=>{
+  const d=document.createElement("div");d.className="shot";
+  if(p.src){
+    const i=document.createElement("img");i.src=p.src;i.alt=p.cap||"";
+    i.onerror=()=>{i.remove();d.insertAdjacentHTML("afterbegin",PH)};
+    d.appendChild(i);
+  }else d.innerHTML=PH;
+  if(p.cap){const c=document.createElement("div");c.className="cap";c.textContent=p.cap;d.appendChild(c)}
+  g.appendChild(d);
+});
+const step=()=>g.firstElementChild.getBoundingClientRect().width+14;
+document.getElementById("nxt").onclick=()=>g.scrollBy({left:-step(),behavior:"smooth"});
+document.getElementById("prv").onclick=()=>g.scrollBy({left:step(),behavior:"smooth"});
+
+// album
+const alb=document.getElementById("album"),lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg");
+for(let n=1;n<=CONFIG.albumCount;n++){
+  const i=document.createElement("img");i.alt="";
+  i.src=CONFIG.albumPrefix+n+"."+CONFIG.albumExt;
+  i.onload=()=>{i.classList.add("ok");document.getElementById("albumSec").hidden=false};
+  i.onerror=()=>i.remove();
+  i.onclick=()=>{lbImg.src=i.src;lb.classList.add("on")};
+  alb.appendChild(i);
+}
+lb.onclick=()=>lb.classList.remove("on");
+
+// petals
+const pet=document.getElementById("petals"),em=["🌹","🌸","🌷","💮","🌺"];
+function addPetal(){
+  const s=document.createElement("span");s.className="petal";s.textContent=em[Math.random()*em.length|0];
+  s.style.left=Math.random()*100+"%";s.style.fontSize=(14+Math.random()*20)+"px";
+  const dur=7+Math.random()*7;s.style.animationDuration=dur+"s";
+  pet.appendChild(s);setTimeout(()=>s.remove(),dur*1000);
+}
+let petalTimer;
+// cover
+document.getElementById("openBtn").onclick=()=>{
+  document.getElementById("cover").classList.add("gone");
+  for(let i=0;i<14;i++)setTimeout(addPetal,i*120);
+  petalTimer=setInterval(addPetal,650);
+};
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.2});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// candles
+const wishes=["أمنيتك في السكة بإذن الله 🤍","ربنا يحققها لك 🌹","كل سنة وانت طيب يا قمر 🎉"];
+function blow(){
+  const c=document.getElementById("candles");
+  c.innerHTML='<span style="opacity:.5">🕯️🕯️🕯️</span>';
+  document.getElementById("wish").textContent=wishes[Math.random()*wishes.length|0];
+  for(let i=0;i<40;i++)setTimeout(addPetal,i*40);
+  const f=["🎉","🎊","💖","✨"];
+  for(let i=0;i<24;i++){const s=document.createElement("span");s.className="petal";s.textContent=f[i%4];
+    s.style.left=Math.random()*100+"%";s.style.fontSize="26px";s.style.animationDuration=(3+Math.random()*3)+"s";pet.appendChild(s);setTimeout(()=>s.remove(),6500)}
+}
+const cd=document.getElementById("candles");
+cd.addEventListener("click",blow,{once:true});
+cd.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){blow()}},{once:true});
+</script>
+</body>
+</html>
